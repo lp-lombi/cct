@@ -1,11 +1,13 @@
 import "./App.css";
-import ItinToText from "./components/ItinToText";
+import Calc from "./components/Calc/Calc";
+import ItinToText from "./components/ItinToText/ItinToText";
 
 function App() {
   return (
     <>
       <h1>CCT</h1>
       <ItinToText />
+      <Calc />
     </>
   );
 }

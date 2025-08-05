@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "./ItinToText.css";
-import { parseItinerary } from "../utils/parse-itin";
-import type { FlightDateTime, ItinFlight } from "../types";
-import { Airports } from "../utils/airports";
+import { parseItinerary } from "../../utils/parse-itin";
+import type { FlightDateTime, ItinFlight } from "../../types";
+import { Airports } from "../../utils/airports";
 
 export default function ItinToText() {
   const [segments, setSegments] = useState<ItinFlight[]>([]);

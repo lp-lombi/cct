@@ -1,0 +1,41 @@
+.section-calc .input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.section-calc .input-container input {
+  width: 25%;
+  min-width: 100px;
+}
+
+.section-calc .input-container.dollar input {
+  border: 1px solid rgb(120, 223, 120);
+}
+
+.ancils-header {
+  width: 250px;
+  display: flex;
+  justify-content: space-between;
+}
+.ancils-header span {
+  font-weight: bold;
+  flex: 1;
+}
+
+.ancil-calc {
+  display: flex;
+  align-items: center;
+  width: 250px;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+}
+
+.ancil-calc > * {
+  flex: 1;
+}
+
+.ancil-calc input {
+  width: 70px;
+}
