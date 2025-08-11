@@ -33,7 +33,26 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
         }
     }, [ancil, usdValueArs]);
 
-    const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>, isUsd: boolean) => {};
+    const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = Number(e.target.value);
+        if (e.target.value.includes(".")) {
+            e.target.value.replace(".", ",");
+        }
+        if (e.target.id === "usd-input") {
+            setUsd(value);
+            setArs(value * usdValueArs);
+        } else {
+            setArs(value);
+            setUsd(value / usdValueArs);
+        }
+    };
+
+    const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const inputElement = e.currentTarget.previousElementSibling;
+        if (!(inputElement instanceof HTMLInputElement)) return;
+        const value = Number(inputElement.value).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        navigator.clipboard.writeText(value);
+    };
 
     return (
         <div className="ancils-calc-table-row">
@@ -41,15 +60,15 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
                 <span>{ancil.name}</span>
             </div>
             <div>
-                <input type="number" value={usd} onChange={(e) => setUsd(Number(e.target.value))} />
-                <button>
-                    <FontAwesomeIcon icon={faCopy} onClick={() => navigator.clipboard.writeText(usd.toString())} />
+                <input id="usd-input" type="number" value={usd} onChange={handleValueChange} />
+                <button onClick={handleCopy}>
+                    <FontAwesomeIcon icon={faCopy} />
                 </button>
             </div>
             <div>
-                <input type="number" value={ars} onChange={(e) => setArs(Number(e.target.value))} />
-                <button>
-                    <FontAwesomeIcon icon={faCopy} onClick={() => navigator.clipboard.writeText(ars.toString())} />
+                <input id="ars-input" type="number" value={ars} onChange={handleValueChange} />
+                <button onClick={handleCopy}>
+                    <FontAwesomeIcon icon={faCopy} />
                 </button>
             </div>
         </div>

@@ -87,3 +87,8 @@ button {
 button:hover {
     background-color: var(--surface-color3);
 }
+
+button:active {
+    background-color: var(--surface-color);
+    outline: 1px solid var(--primary-color);
+}
