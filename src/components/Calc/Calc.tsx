@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "./Calc.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
+import { useModal } from "../../modal/ModalProvider";
 
 type Currency = "USD" | "ARS" | "EUR";
 
@@ -14,22 +15,35 @@ class Ancillary {
 }
 
 const ancils: Ancillary[] = [
-    new Ancillary("Ticket Fee", 12.4, 12.4 * 0.21, "USD"),
-    new Ancillary("Ticket Fee Regional", 25, 25 * 0.21, "USD"),
-    new Ancillary("Equipaje doméstico", 20999.6, 0, "ARS"),
+    new Ancillary("Fee CHG", 12.4, 12.4 * 0.21, "USD"),
+    new Ancillary("Fee EE", 3, 3 * 0.21, "USD"),
+    new Ancillary("Fee EB", 7.26, 7.26 * 0.21, "USD"),
+    new Ancillary("Fee EP", 10.89, 10.89 * 0.21, "USD"),
+    new Ancillary("Fee EF", 14.52, 14.52 * 0.21, "USD"),
+    new Ancillary("Fee PP", 14.52, 14.52 * 0.21, "USD"),
+    new Ancillary("Fee PE", 24.2, 24.2 * 0.21, "USD"),
+    new Ancillary("Fee Regional", 25, 25 * 0.21, "USD"),
+    new Ancillary("Fee Internacional", 40, 40 * 0.21, "USD"),
+    new Ancillary("BG doméstico", 17355.05, 3644.55, "ARS"),
+    new Ancillary("BG doméstico TDF", 17355.05, 0, "ARS"),
 ];
 
 function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: number }) {
+
+  const {mouseModal} = useModal()
+
     const [usd, setUsd] = useState<number>(0);
     const [ars, setArs] = useState<number>(0);
 
+    const round2 = (num: number) => Math.round(num * 100) / 100;
+
     useEffect(() => {
         if (ancil.currency === "USD") {
-            setUsd(ancil.value);
-            setArs(ancil.value * usdValueArs);
+            setUsd(round2(ancil.value));
+            setArs(round2(ancil.value * usdValueArs));
         } else if (ancil.currency === "ARS") {
-            setArs(ancil.value);
-            setUsd(ancil.value / usdValueArs);
+            setArs(round2(ancil.value));
+            setUsd(round2(ancil.value / usdValueArs));
         }
     }, [ancil, usdValueArs]);
 
@@ -39,19 +53,20 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
             e.target.value.replace(".", ",");
         }
         if (e.target.id === "usd-input") {
-            setUsd(value);
-            setArs(value * usdValueArs);
+            setUsd(round2(value));
+            setArs(round2(value * usdValueArs));
         } else {
-            setArs(value);
-            setUsd(value / usdValueArs);
+            setArs(round2(value));
+            setUsd(round2(value / usdValueArs));
         }
     };
 
     const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
         const inputElement = e.currentTarget.previousElementSibling;
         if (!(inputElement instanceof HTMLInputElement)) return;
-        const value = Number(inputElement.value).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const value = Number(inputElement.value).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
         navigator.clipboard.writeText(value);
+        mouseModal(e, "Copiado");
     };
 
     return (
