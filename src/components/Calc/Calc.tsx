@@ -24,8 +24,13 @@ const ancils: Ancillary[] = [
     new Ancillary("Fee PE", 24.2, 24.2 * 0.21, "USD"),
     new Ancillary("Fee Regional", 25, 25 * 0.21, "USD"),
     new Ancillary("Fee Internacional", 40, 40 * 0.21, "USD"),
-    new Ancillary("BG doméstico", 17355.05, 3644.55, "ARS"),
-    new Ancillary("BG doméstico TDF", 17355.05, 0, "ARS"),
+    new Ancillary("BG doméstico ARS", 17355.05, 3644.55, "ARS"),
+    new Ancillary("BG doméstico TDF ARS", 17355.05, 0, "ARS"),
+    new Ancillary("BG (BR, UY, CL)", 40, 0, "USD"),
+    new Ancillary("BG (PE, CO)", 50, 0, "USD"),
+    new Ancillary("BG Inter", 70, 0, "USD"),
+    new Ancillary("BG Europa", 100, 0, "USD"),
+
 ];
 
 function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: number }) {
