@@ -17,13 +17,13 @@ class Ancillary {
 const ancils: Ancillary[] = [
     new Ancillary("Fee CHG", 12.4, 12.4 * 0.21, "USD"),
     new Ancillary("Fee EE", 3, 3 * 0.21, "USD"),
-    new Ancillary("Fee EB", 7.26, 7.26 * 0.21, "USD"),
-    new Ancillary("Fee EP", 10.89, 10.89 * 0.21, "USD"),
-    new Ancillary("Fee EF", 14.52, 14.52 * 0.21, "USD"),
-    new Ancillary("Fee PP", 14.52, 14.52 * 0.21, "USD"),
-    new Ancillary("Fee PE", 24.2, 24.2 * 0.21, "USD"),
-    new Ancillary("Fee Regional", 25, 25 * 0.21, "USD"),
-    new Ancillary("Fee Internacional", 40, 40 * 0.21, "USD"),
+    new Ancillary("Fee EB", 6, 6* 0.21, "USD"),
+    new Ancillary("Fee EP", 9, 9 * 0.21, "USD"),
+    new Ancillary("Fee EF", 12, 12 * 0.21, "USD"),
+    new Ancillary("Fee PP", 12, 12 * 0.21, "USD"),
+    new Ancillary("Fee PE", 20, 20 * 0.21, "USD"),
+    new Ancillary("Fee Regional ARS", 25, 25 * 0.21, "USD"),
+    new Ancillary("Fee Internacional ARS", 40, 40 * 0.21, "USD"),
     new Ancillary("BG doméstico ARS", 17355.05, 3644.55, "ARS"),
     new Ancillary("BG doméstico TDF ARS", 17355.05, 0, "ARS"),
     new Ancillary("BG (BR, UY, CL)", 40, 0, "USD"),
@@ -99,16 +99,33 @@ export default function Calc() {
     const [dollar, setDollar] = useState<number>(1000);
 
     useEffect(() => {
-        const fetchDollar = async () => {
+        /*         const fetchDollar = async () => {
             const response = await fetch("https://dolarapi.com/v1/dolares/oficial");
             if (response.ok) {
                 const data = await response.json();
                 setDollar(data.venta);
+                localStorage.setItem("dollarValue", data.venta.toString());
             } else {
-                console.error("Error al obtener el valor del dólar");
+                console.error("Error al obtener el valor del dólar. Usando el último almacenado");
+                const storedDollar = localStorage.getItem("dollarValue");
+                if (storedDollar) {
+                    setDollar(Number(storedDollar));
+                }
             }
         };
-        fetchDollar();
+        fetchDollar(); 
+        
+
+        *****
+        Por ahora el usuario lo ingresa manualmente
+        *****
+
+        */
+
+        const storedDollar = localStorage.getItem("dollarValue");
+        if (storedDollar) {
+            setDollar(Number(storedDollar));
+        }
     }, []);
 
     const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -117,6 +134,7 @@ export default function Calc() {
             setDollar(0);
         } else {
             setDollar(Number(value));
+            localStorage.setItem("dollarValue", Number(value).toString());
         }
     };
 

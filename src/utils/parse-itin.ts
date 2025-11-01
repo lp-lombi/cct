@@ -1,6 +1,6 @@
 import type { ItinFlight, Month } from "../types";
 
-const segmentRegex = /(\d)\s+([a-zA-Z0-9]{2})(\d+)([a-zA-Z])\s+(\d+)([a-zA-Z]{3})\s+([a-zA-Z])\s+([a-zA-Z]{3})([a-zA-Z]{3}).([a-zA-Z]{2})(\d+)\s+(\d{2})(\d{2})\s+(\d{2})(\d{2})\s+(?:(\d{2})([a-zA-Z]{3}))?/i;
+const segmentRegex = /(\d)\s+([a-zA-Z0-9]{2})\s?(\d+)([a-zA-Z])\s+(\d+)([a-zA-Z]{3})\s+([a-zA-Z])\s+([a-zA-Z]{3})([a-zA-Z]{3}).([a-zA-Z]{2})(\d+)\s+(\d{2})(\d{2})\s+(\d{2})(\d{2})\s+(?:(\d{2})([a-zA-Z]{3}))?/i;
 
 export function parseItinerary(itinerary: string) {
     const segments: ItinFlight[] = [];
