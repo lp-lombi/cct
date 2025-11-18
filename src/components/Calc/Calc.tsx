@@ -16,11 +16,8 @@ class Ancillary {
 
 const ancils: Ancillary[] = [
     new Ancillary("Fee CHG", 12.4, 12.4 * 0.21, "USD"),
-    new Ancillary("Fee EE", 3, 3 * 0.21, "USD"),
-    new Ancillary("Fee EB", 6, 6* 0.21, "USD"),
-    new Ancillary("Fee EP", 9, 9 * 0.21, "USD"),
-    new Ancillary("Fee EF", 12, 12 * 0.21, "USD"),
-    new Ancillary("Fee PP", 12, 12 * 0.21, "USD"),
+    new Ancillary("Fee EE EB EP", 9, 9 * 0.21, "USD"),
+    new Ancillary("Fee EF PP", 12, 12 * 0.21, "USD"),
     new Ancillary("Fee PE", 20, 20 * 0.21, "USD"),
     new Ancillary("Fee Regional ARS", 25, 25 * 0.21, "USD"),
     new Ancillary("Fee Internacional ARS", 40, 40 * 0.21, "USD"),

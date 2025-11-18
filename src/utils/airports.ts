@@ -29,7 +29,7 @@ export const Airports: Record<string, string> = {
     IRJ: "La Rioja",
     CTC: "Catamarca",
     SDE: "Santiago del Estero",
-    RHD: "Resistencia",
+    RHD: "Río Hondo",
     TUC: "Tucumán",
     RES: "Resistencia",
     CNQ: "Corrientes",
