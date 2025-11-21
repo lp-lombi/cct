@@ -39,6 +39,7 @@ export const Airports: Record<string, string> = {
     SLA: "Salta",
     JUJ: "San Salvador de Jujuy",
     MVD: "Montevideo",
+    PDP: "Punta del Este",
     POA: "Porto Alegre",
     CWB: "Curitiba",
     GRU: "San Pablo (Guarulhos)",
