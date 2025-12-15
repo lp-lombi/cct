@@ -4,7 +4,10 @@ import { parseItinerary } from "../../utils/parse-itin";
 import type { FlightDateTime, ItinFlight } from "../../types";
 import { Airports } from "../../utils/airports";
 
+type Language = "es" | "en" | "pt";
+
 export default function ItinToText() {
+  const [language, setLanguage] = useState<Language>("es");
   const [segments, setSegments] = useState<ItinFlight[]>([]);
   const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const textarea = event.target;
@@ -31,35 +34,82 @@ export default function ItinToText() {
       NOV: "11",
       DEC: "12",
     };
-    let str = includeDate ? `el ${date.day}/${MonthNumber[date.month]} ` : "";
-    return `${str}a las ${date.hours}:${date.minutes}`;
+    
+    switch (language) {
+        case "es": {
+            let str = includeDate ? `el ${date.day}/${MonthNumber[date.month]} ` : "";
+            return `${str}a las ${date.hours}:${date.minutes}`;
+        } case "en": {
+            let str = includeDate ? `on ${MonthNumber[date.month]}/${date.day} ` : "";
+            return `${str}at ${date.hours}:${date.minutes}`;
+        } case "pt": {
+            let str = includeDate ? `em ${date.day}/${MonthNumber[date.month]} ` : "";
+            return `${str}às ${date.hours}:${date.minutes}`;
+        }
+    }
   };
 
   const parseSegmentToText = (segment: ItinFlight) => {
-    return `${segment.index} - ${segment.carrierCode} ${
-      segment.number
-    } parte ${parseDateTimeToText(segment.departureDateTime)} desde ${
-      Airports[segment.origin] || segment.origin
-    } y llega ${parseDateTimeToText(
-      segment.arrivalDateTime,
-      segment.departureDateTime.day !== segment.arrivalDateTime.day
-    )} a ${Airports[segment.destination] || segment.destination}\n\n`;
+      switch (language) {
+          case "es": {
+              return `${segment.index} - ${segment.carrierCode} ${
+                  segment.number
+              } parte de ${
+                  Airports[segment.origin] || segment.origin
+              } ${parseDateTimeToText(segment.departureDateTime)}  y llega a ${Airports[segment.destination] || segment.destination} ${parseDateTimeToText(
+                  segment.arrivalDateTime,
+                  segment.departureDateTime.day !== segment.arrivalDateTime.day
+              )} \n\n`;
+          }
+          case "en": {
+              return `${segment.index} - ${segment.carrierCode} ${segment.number} departs from ${
+                  Airports[segment.origin] || segment.origin
+              } ${parseDateTimeToText(segment.departureDateTime)}  and arrives at ${
+                  Airports[segment.destination] || segment.destination
+              } ${parseDateTimeToText(
+                  segment.arrivalDateTime,
+                  segment.departureDateTime.day !== segment.arrivalDateTime.day
+              )} \n\n`;
+          } case "pt": {
+              return `${segment.index} - ${segment.carrierCode} ${segment.number} parte de ${
+                  Airports[segment.origin] || segment.origin
+              } ${parseDateTimeToText(segment.departureDateTime)}  e chega a ${
+                  Airports[segment.destination] || segment.destination
+              } ${parseDateTimeToText(
+                  segment.arrivalDateTime,
+                  segment.departureDateTime.day !== segment.arrivalDateTime.day
+              )} \n\n`;
+          }
+      }
   };
 
   return (
-    <section>
-      <h3>Itinerario a Texto</h3>
-      <textarea
-        placeholder="Insertar itinerario ( *i )"
-        onChange={handleInputChange}
-      ></textarea>
-      <div className="parse-result">
-        {segments.length > 0 ? (
-          segments.map((s) => <p key={s.index}>{parseSegmentToText(s)}</p>)
-        ) : (
-          <p>Sin datos</p>
-        )}
-      </div>
-    </section>
+      <section>
+          <h3>Itinerario a Texto</h3>
+          <textarea
+              placeholder="Insertar itinerario ( *i )"
+              onChange={handleInputChange}
+          ></textarea>
+          <div className="parse-result">
+              {segments.length > 0 ? (
+                  segments.map((s) => (
+                      <>
+                          <span key={s.index}>{parseSegmentToText(s)}</span>
+                          <br />
+                      </>
+                  ))
+              ) : (
+                  <p>Sin datos</p>
+              )}
+          </div>
+                    <div className="parse-options">
+              <div className="parse-options-row">
+                  <span>Idioma: </span>
+                    <button className={language === "es" ? "selected" : ""} onClick={() => {setLanguage("es")}}>Español</button>
+                    <button className={language === "en" ? "selected" : ""} onClick={() => {setLanguage("en")}}>Inglés</button>
+                    <button className={language === "pt" ? "selected" : ""} onClick={() => {setLanguage("pt")}}>Portugués</button>
+              </div>
+          </div>
+      </section>
   );
 }

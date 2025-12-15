@@ -7,7 +7,7 @@ function App() {
     return (
         <>
             <div className="main-container">
-                {/* <h1>CCT</h1> */}
+                {/* <h1>Ayudín</h1> */}
                 <ItinToText />
                 <Calc />
                 {/* <OpenTicket /> */}

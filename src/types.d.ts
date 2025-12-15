@@ -27,3 +27,19 @@ export interface ItinHistoryFlight extends Flight {
 export interface ItinFlight extends Flight {
     index: number;
 }
+
+export interface VcrCoupon {
+    origin: string;
+    destination: string;
+    flightNumber: string;
+    class: string;
+    fareBasis: string;
+    departureDateTime: FlightDateTime;
+    status: string;
+}
+
+export interface Vcr {
+    passengerName: string;
+    issueDate: string;
+    coupons: VcrCoupon[];
+}

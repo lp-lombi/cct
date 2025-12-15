@@ -37,7 +37,7 @@ export const Airports: Record<string, string> = {
     IGR: "Puerto Iguazú",
     FMA: "Formosa",
     SLA: "Salta",
-    JUJ: "San Salvador de Jujuy",
+    JUJ: "Jujuy",
     MVD: "Montevideo",
     PDP: "Punta del Este",
     POA: "Porto Alegre",

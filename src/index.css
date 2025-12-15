@@ -26,6 +26,11 @@
     justify-content: space-between;
 }
 
+.selected {
+    background-color: var(--primary-color) !important;
+    color: #ffffff;
+}
+
 *,
 *::before,
 *::after {
@@ -38,7 +43,6 @@ body {
     flex-direction: column;
     width: 80%;
     min-height: 100vh;
-    
 }
 
 section {
@@ -95,6 +99,8 @@ button {
     border: none;
     cursor: pointer;
     color: var(--text-color);
+    font-weight: bold;
+
 }
 
 button:hover {
