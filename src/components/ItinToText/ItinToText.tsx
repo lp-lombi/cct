@@ -134,35 +134,34 @@ export default function ItinToText() {
                 )}
             </div>
             <div className="parse-options">
-                <div className="parse-options-row">
+                <button
+                    className="copy-all-btn"
+                    disabled={segments.length === 0}
+                    onClick={handleCopyAll}
+                >
+                    <FontAwesomeIcon icon={faCopy} /> Copiar todo
+                </button>
+                <div className="parse-options-separator" />
+                <div className="language-selector">
+                    <span>Idioma:</span>
                     <button
-                        className="copy-all-btn"
-                        disabled={segments.length === 0}
-                        onClick={handleCopyAll}
+                        className={language === "es" ? "selected" : ""}
+                        onClick={() => setLanguage("es")}
                     >
-                        <FontAwesomeIcon icon={faCopy} /> Copiar
+                        Español
                     </button>
-                    <div className="parse-options-separator" />
-                    <div className="language-selector">
-                        <button
-                            className={language === "es" ? "selected" : ""}
-                            onClick={() => setLanguage("es")}
-                        >
-                            Español
-                        </button>
-                        <button
-                            className={language === "en" ? "selected" : ""}
-                            onClick={() => setLanguage("en")}
-                        >
-                            Inglés
-                        </button>
-                        <button
-                            className={language === "pt" ? "selected" : ""}
-                            onClick={() => setLanguage("pt")}
-                        >
-                            Portugués
-                        </button>
-                    </div>
+                    <button
+                        className={language === "en" ? "selected" : ""}
+                        onClick={() => setLanguage("en")}
+                    >
+                        Inglés
+                    </button>
+                    <button
+                        className={language === "pt" ? "selected" : ""}
+                        onClick={() => setLanguage("pt")}
+                    >
+                        Portugués
+                    </button>
                 </div>
             </div>
         </section>
