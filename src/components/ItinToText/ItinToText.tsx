@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import "./ItinToText.css";
 import { parseItinerary } from "../../utils/parse-itin";
 import type { FlightDateTime, ItinFlight } from "../../types";
@@ -6,9 +6,25 @@ import { Airports } from "../../utils/airports";
 
 type Language = "es" | "en" | "pt";
 
+const MonthNumber: Record<string, string> = {
+    JAN: "01",
+    FEB: "02",
+    MAR: "03",
+    APR: "04",
+    MAY: "05",
+    JUN: "06",
+    JUL: "07",
+    AUG: "08",
+    SEP: "09",
+    OCT: "10",
+    NOV: "11",
+    DEC: "12",
+};
+
 export default function ItinToText() {
   const [language, setLanguage] = useState<Language>("es");
   const [segments, setSegments] = useState<ItinFlight[]>([]);
+
   const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const textarea = event.target;
     textarea.style.height = "auto";
@@ -20,30 +36,15 @@ export default function ItinToText() {
     date: FlightDateTime,
     includeDate: boolean = true
   ) => {
-    const MonthNumber: { [key: string]: string } = {
-      JAN: "01",
-      FEB: "02",
-      MAR: "03",
-      APR: "04",
-      MAY: "05",
-      JUN: "06",
-      JUL: "07",
-      AUG: "08",
-      SEP: "09",
-      OCT: "10",
-      NOV: "11",
-      DEC: "12",
-    };
-    
     switch (language) {
         case "es": {
-            let str = includeDate ? `el ${date.day}/${MonthNumber[date.month]} ` : "";
+            const str = includeDate ? `el ${date.day}/${MonthNumber[date.month]} ` : "";
             return `${str}a las ${date.hours}:${date.minutes}`;
         } case "en": {
-            let str = includeDate ? `on ${MonthNumber[date.month]}/${date.day} ` : "";
+            const str = includeDate ? `on ${MonthNumber[date.month]}/${date.day} ` : "";
             return `${str}at ${date.hours}:${date.minutes}`;
         } case "pt": {
-            let str = includeDate ? `em ${date.day}/${MonthNumber[date.month]} ` : "";
+            const str = includeDate ? `em ${date.day}/${MonthNumber[date.month]} ` : "";
             return `${str}às ${date.hours}:${date.minutes}`;
         }
     }
@@ -93,21 +94,21 @@ export default function ItinToText() {
           <div className="parse-result">
               {segments.length > 0 ? (
                   segments.map((s) => (
-                      <>
-                          <span key={s.index}>{parseSegmentToText(s)}</span>
+                      <Fragment key={s.index}>
+                          <span>{parseSegmentToText(s)}</span>
                           <br />
-                      </>
+                      </Fragment>
                   ))
               ) : (
                   <p>Sin datos</p>
               )}
           </div>
-                    <div className="parse-options">
+          <div className="parse-options">
               <div className="parse-options-row">
                   <span>Idioma: </span>
-                    <button className={language === "es" ? "selected" : ""} onClick={() => {setLanguage("es")}}>Español</button>
-                    <button className={language === "en" ? "selected" : ""} onClick={() => {setLanguage("en")}}>Inglés</button>
-                    <button className={language === "pt" ? "selected" : ""} onClick={() => {setLanguage("pt")}}>Portugués</button>
+                  <button className={language === "es" ? "selected" : ""} onClick={() => {setLanguage("es")}}>Español</button>
+                  <button className={language === "en" ? "selected" : ""} onClick={() => {setLanguage("en")}}>Inglés</button>
+                  <button className={language === "pt" ? "selected" : ""} onClick={() => {setLanguage("pt")}}>Portugués</button>
               </div>
           </div>
       </section>

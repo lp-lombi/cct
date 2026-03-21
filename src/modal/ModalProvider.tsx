@@ -9,19 +9,27 @@ type MouseModalProps = {
     position: { x: number; y: number };
     text: string;
     ms: number;
+    onRemove: (id: number) => void;
 };
 
-function MouseModal({ position, text, ms }: MouseModalProps) {
+function MouseModal({ id, position, text, ms, onRemove }: MouseModalProps) {
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const timer = setTimeout(() => {
+        const closeTimer = setTimeout(() => {
             ref.current?.classList.remove("open");
             ref.current?.classList.add("close");
         }, ms);
 
-        return () => clearTimeout(timer);
-    }, [ms]);
+        const removeTimer = setTimeout(() => {
+            onRemove(id);
+        }, ms + 300);
+
+        return () => {
+            clearTimeout(closeTimer);
+            clearTimeout(removeTimer);
+        };
+    }, [ms, id, onRemove]);
 
     return (
         <div
@@ -44,17 +52,20 @@ type ModalContextType = {
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
-// TODO: Eliminar los elementos cuando haya pasado el tiempo
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
-    let modalIndex = 0;
+    const modalIndex = useRef(0);
     const [modalsData, setModalsData] = useState<MouseModalProps[]>([]);
 
     const mouseModal = (event: React.MouseEvent<HTMLButtonElement>, text: string) => {
-        const id = modalIndex++;
+        const id = modalIndex.current++;
         setModalsData((prev) => [
             ...prev,
-            { id, position: { x: event.clientX, y: event.clientY }, text, ms: 750 },
+            { id, position: { x: event.clientX, y: event.clientY }, text, ms: 750, onRemove: removeModal },
         ]);
+    };
+
+    const removeModal = (id: number) => {
+        setModalsData((prev) => prev.filter((m) => m.id !== id));
     };
 
     return (
@@ -63,10 +74,11 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
             {modalsData.map((modal) => (
                 <MouseModal
                     key={modal.id}
+                    id={modal.id}
                     position={modal.position}
                     text={modal.text}
                     ms={modal.ms}
-                    id={modal.id}
+                    onRemove={removeModal}
                 />
             ))}
         </ModalContext.Provider>

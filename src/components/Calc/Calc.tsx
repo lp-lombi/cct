@@ -51,10 +51,7 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
 
     const handleValueChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = Number(e.target.value);
-        if (e.target.value.includes(".")) {
-            e.target.value.replace(".", ",");
-        }
-        if (e.target.id === "usd-input") {
+        if (e.target.dataset.field === "usd") {
             setUsd(round2(value));
             setArs(round2(value * usdValueArs));
         } else {
@@ -77,13 +74,13 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
                 <span>{ancil.name}</span>
             </div>
             <div>
-                <input id="usd-input" type="number" value={usd} onChange={handleValueChange} />
+                <input data-field="usd" type="number" value={usd} onChange={handleValueChange} />
                 <button onClick={handleCopy}>
                     <FontAwesomeIcon icon={faCopy} />
                 </button>
             </div>
             <div>
-                <input id="ars-input" type="number" value={ars} onChange={handleValueChange} />
+                <input data-field="ars" type="number" value={ars} onChange={handleValueChange} />
                 <button onClick={handleCopy}>
                     <FontAwesomeIcon icon={faCopy} />
                 </button>
