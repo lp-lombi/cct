@@ -6,8 +6,7 @@
     --surface-color3: #ebebff;
     --text-color: rgba(0, 0, 0, 0.9);
     --text-color2: rgba(0, 0, 0, 0.6);
-
-    font-size: 13px;
+    --text-color3: rgba(0, 0, 0, 0.4);
 
     font-family: system-ui, Arial, sans-serif;
 
@@ -114,6 +113,12 @@ button:active {
     outline: 1px solid var(--primary-color);
 }
 
+button:disabled {
+    background-color: var(--surface-color2);
+    color: var(--text-color3);
+    cursor: not-allowed
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
         --primary-color: #4340ff;
@@ -123,5 +128,6 @@ button:active {
         --surface-color3: #34343f;
         --text-color: rgba(255, 255, 255, 0.9);
         --text-color2: rgba(255, 255, 255, 0.6);
+        --text-color3: rgba(255, 255, 255, 0.4)
     }
 }
