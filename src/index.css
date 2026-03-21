@@ -9,6 +9,7 @@
     --text-color3: rgba(0, 0, 0, 0.4);
 
     font-family: system-ui, Arial, sans-serif;
+    font-size: 13px;
 
     color: var(--text-color);
     background-color: var(--background-color);

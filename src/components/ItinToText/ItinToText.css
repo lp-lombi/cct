@@ -5,7 +5,8 @@
 
 .parse-result p {
   border-radius: 4px;
-  padding: 5px;
+  padding: 1px 5px;
+  margin: 0.25rem 0;
 }
 
 .status-warning {
@@ -17,6 +18,17 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.25rem 0;
+}
+
+.parse-options-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.parse-options button {
+  padding: .5rem;
+  border: 1px solid var(--surface-color3);
 }
 
 .parse-options-separator {
@@ -31,9 +43,4 @@
   align-items: center;
   gap: 0.5rem;
   margin-left: auto;
-}
-
-.parse-options button {
-  padding: .5rem;
-  border: 1px solid var(--surface-color3);
 }

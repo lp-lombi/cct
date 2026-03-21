@@ -3,48 +3,10 @@ import "./modal.css"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
-
-type MouseModalProps = {
-    id: number;
-    position: { x: number; y: number };
+type ToastState = {
     text: string;
-    ms: number;
-    onRemove: (id: number) => void;
+    visible: boolean;
 };
-
-function MouseModal({ id, position, text, ms, onRemove }: MouseModalProps) {
-    const ref = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const closeTimer = setTimeout(() => {
-            ref.current?.classList.remove("open");
-            ref.current?.classList.add("close");
-        }, ms);
-
-        const removeTimer = setTimeout(() => {
-            onRemove(id);
-        }, ms + 300);
-
-        return () => {
-            clearTimeout(closeTimer);
-            clearTimeout(removeTimer);
-        };
-    }, [ms, id, onRemove]);
-
-    return (
-        <div
-            ref={ref}
-            className="mouse-modal open"
-            style={{
-                left: position.x + 10,
-                top: position.y - 10,
-            }}
-        >
-            <FontAwesomeIcon icon={faCheck} />
-            <span> {text}</span>
-        </div>
-    );
-}
 
 type ModalContextType = {
     mouseModal(event: React.MouseEvent<HTMLButtonElement>, text: string): void;
@@ -53,34 +15,32 @@ type ModalContextType = {
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export const ModalProvider = ({ children }: { children: ReactNode }) => {
-    const modalIndex = useRef(0);
-    const [modalsData, setModalsData] = useState<MouseModalProps[]>([]);
+    const [toast, setToast] = useState<ToastState>({ text: "", visible: false });
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const mouseModal = (event: React.MouseEvent<HTMLButtonElement>, text: string) => {
-        const id = modalIndex.current++;
-        setModalsData((prev) => [
-            ...prev,
-            { id, position: { x: event.clientX, y: event.clientY }, text, ms: 750, onRemove: removeModal },
-        ]);
+    const mouseModal = (_event: React.MouseEvent<HTMLButtonElement>, text: string) => {
+        if (timerRef.current) clearTimeout(timerRef.current);
+
+        setToast({ text, visible: true });
+
+        timerRef.current = setTimeout(() => {
+            setToast((prev) => ({ ...prev, visible: false }));
+        }, 1500);
     };
 
-    const removeModal = (id: number) => {
-        setModalsData((prev) => prev.filter((m) => m.id !== id));
-    };
+    useEffect(() => {
+        return () => {
+            if (timerRef.current) clearTimeout(timerRef.current);
+        };
+    }, []);
 
     return (
         <ModalContext.Provider value={{ mouseModal }}>
             {children}
-            {modalsData.map((modal) => (
-                <MouseModal
-                    key={modal.id}
-                    id={modal.id}
-                    position={modal.position}
-                    text={modal.text}
-                    ms={modal.ms}
-                    onRemove={removeModal}
-                />
-            ))}
+            <div className={`toast ${toast.visible ? "toast-visible" : "toast-hidden"}`}>
+                <FontAwesomeIcon icon={faCheck} />
+                <span> {toast.text}</span>
+            </div>
         </ModalContext.Provider>
     );
 };
