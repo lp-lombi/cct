@@ -95,7 +95,9 @@ export default function ItinToText() {
               {segments.length > 0 ? (
                   segments.map((s) => (
                       <Fragment key={s.index}>
-                          <span>{parseSegmentToText(s)}</span>
+                          <span className={!["HK", "KK"].includes(s.status.toUpperCase()) ? "status-warning" : ""}>
+                              {parseSegmentToText(s)}
+                          </span>
                           <br />
                       </Fragment>
                   ))

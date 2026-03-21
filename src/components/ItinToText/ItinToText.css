@@ -13,3 +13,9 @@
   padding: .5rem;
   border: 1px solid var(--surface-color3);
 }
+
+.status-warning {
+  background-color: #ffe066;
+  border-radius: 3px;
+  padding: 1px 2px;
+}
