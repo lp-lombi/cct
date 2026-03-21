@@ -3,6 +3,9 @@ import "./ItinToText.css";
 import { parseItinerary } from "../../utils/parse-itin";
 import type { FlightDateTime, ItinFlight } from "../../types";
 import { Airports } from "../../utils/airports";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCopy } from "@fortawesome/free-solid-svg-icons";
+import { useModal } from "../../modal/ModalProvider";
 
 type Language = "es" | "en" | "pt";
 
@@ -24,6 +27,7 @@ const MonthNumber: Record<string, string> = {
 export default function ItinToText() {
     const [language, setLanguage] = useState<Language>("es");
     const [segments, setSegments] = useState<ItinFlight[]>([]);
+    const { mouseModal } = useModal();
 
     const handleInputChange = (
         event: React.ChangeEvent<HTMLTextAreaElement>,
@@ -98,6 +102,12 @@ export default function ItinToText() {
         }
     };
 
+    const handleCopyAll = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const text = segments.map((s) => parseSegmentToText(s)).join("\n");
+        navigator.clipboard.writeText(text);
+        mouseModal(e, "Copiado");
+    };
+
     return (
         <section>
             <h3>Itinerario a Texto</h3>
@@ -124,29 +134,31 @@ export default function ItinToText() {
                 )}
             </div>
             <div className="parse-options">
-                <div className="parse-options-row">
-                    <span>Idioma: </span>
+                <button
+                    className="copy-all-btn"
+                    disabled={segments.length === 0}
+                    onClick={handleCopyAll}
+                >
+                    <FontAwesomeIcon icon={faCopy} /> Copiar todo
+                </button>
+                <div className="parse-options-separator" />
+                <div className="language-selector">
+                    <span>Idioma:</span>
                     <button
                         className={language === "es" ? "selected" : ""}
-                        onClick={() => {
-                            setLanguage("es");
-                        }}
+                        onClick={() => setLanguage("es")}
                     >
                         Español
                     </button>
                     <button
                         className={language === "en" ? "selected" : ""}
-                        onClick={() => {
-                            setLanguage("en");
-                        }}
+                        onClick={() => setLanguage("en")}
                     >
                         Inglés
                     </button>
                     <button
                         className={language === "pt" ? "selected" : ""}
-                        onClick={() => {
-                            setLanguage("pt");
-                        }}
+                        onClick={() => setLanguage("pt")}
                     >
                         Portugués
                     </button>

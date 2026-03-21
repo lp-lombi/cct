@@ -4,26 +4,37 @@
 }
 
 .parse-result p {
-  margin: 0 0 0.5rem 0;
+  border-radius: 4px;
+  padding: 5px;
+  background-color: #FFFFFF50;
 }
 
-.parse-result p:last-child {
-  margin-bottom: 0;
+.status-warning {
+  background-color: #ffe066 !important;
 }
 
-.parse-options-row {
+.parse-options {
   display: flex;
-  gap: 1rem;
   align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.parse-options-separator {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--surface-color3);
+  flex-shrink: 0;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
 }
 
 .parse-options button {
   padding: .5rem;
   border: 1px solid var(--surface-color3);
-}
-
-.status-warning {
-  background-color: #ffe06670;
-  border-radius: 5px;
-  padding: 1px 2px;
 }
