@@ -139,11 +139,10 @@ export default function ItinToText() {
                     disabled={segments.length === 0}
                     onClick={handleCopyAll}
                 >
-                    <FontAwesomeIcon icon={faCopy} /> Copiar todo
+                    <FontAwesomeIcon icon={faCopy} /> Copiar
                 </button>
                 <div className="parse-options-separator" />
                 <div className="language-selector">
-                    <span>Idioma:</span>
                     <button
                         className={language === "es" ? "selected" : ""}
                         onClick={() => setLanguage("es")}
