@@ -3,6 +3,10 @@
   padding: 0.5rem;
 }
 
+.parse-result span {
+
+}
+
 .parse-options-row {
   display: flex;
   gap: 1rem;
@@ -15,7 +19,7 @@
 }
 
 .status-warning {
-  background-color: #ffe066;
-  border-radius: 3px;
+  background-color: #ffe06670;
+  border-radius: 5px;
   padding: 1px 2px;
 }
