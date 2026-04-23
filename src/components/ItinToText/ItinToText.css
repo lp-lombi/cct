@@ -13,6 +13,10 @@
   background-color: #ffe066 !important;
 }
 
+.status-info {
+  border: 1px solid #ffe066 !important;
+}
+
 .parse-options {
   display: flex;
   align-items: center;

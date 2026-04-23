@@ -1,0 +1,4 @@
+.tool-section h3 {
+  cursor: pointer;
+  user-select: none;
+}

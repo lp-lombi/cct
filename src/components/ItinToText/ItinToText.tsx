@@ -6,6 +6,7 @@ import { Airports } from "../../utils/airports";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import { useModal } from "../../modal/ModalProvider";
+import ToolSection from "../pure/ToolSection";
 
 type Language = "es" | "en" | "pt";
 
@@ -33,6 +34,9 @@ export default function ItinToText() {
         event: React.ChangeEvent<HTMLTextAreaElement>,
     ) => {
         const textarea = event.target;
+
+        textarea.value = textarea.value.trim();
+
         textarea.style.height = "auto";
         textarea.style.height = `${textarea.scrollHeight}px`;
         setSegments(parseItinerary(textarea.value));
@@ -108,9 +112,15 @@ export default function ItinToText() {
         mouseModal(e, "Copiado");
     };
 
+    const getStatusColor = (seg: ItinFlight) => {
+        if (seg.status === "HK") return "";
+        if (seg.status === "KK") return "";
+        if (seg.status === "SS") return "status-info";
+        return "status-warning";
+    };
+
     return (
-        <section>
-            <h3>Itinerario a Texto</h3>
+        <ToolSection title="Itinerario a Texto">
             <textarea
                 placeholder="Insertar itinerario ( *i )"
                 onChange={handleInputChange}
@@ -118,14 +128,7 @@ export default function ItinToText() {
             <div className="parse-result">
                 {segments.length > 0 ? (
                     segments.map((s) => (
-                        <p
-                            key={s.index}
-                            className={
-                                !["HK", "KK"].includes(s.status.toUpperCase())
-                                    ? "status-warning"
-                                    : ""
-                            }
-                        >
+                        <p key={s.index} className={getStatusColor(s)}>
                             {parseSegmentToText(s)}
                         </p>
                     ))
@@ -163,6 +166,6 @@ export default function ItinToText() {
                     </button>
                 </div>
             </div>
-        </section>
+        </ToolSection>
     );
 }

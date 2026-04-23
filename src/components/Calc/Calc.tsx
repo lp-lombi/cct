@@ -3,6 +3,7 @@ import "./Calc.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import { useModal } from "../../modal/ModalProvider";
+import ToolSection from "../pure/ToolSection";
 
 type Currency = "USD" | "ARS" | "EUR";
 
@@ -11,28 +12,37 @@ class Ancillary {
     get value() {
         return Number((this.baseValue + this.taxValue).toFixed(3));
     }
-    constructor(public name: string, public baseValue: number, public taxValue: number, public currency: Currency) {}
+    constructor(
+        public name: string,
+        public baseValue: number,
+        public taxValue: number,
+        public currency: Currency,
+    ) {}
 }
 
 const ancils: Ancillary[] = [
-    new Ancillary("Fee CHG", 12.4, 12.4 * 0.21, "USD"),
-    new Ancillary("Fee EE EB EP", 9, 9 * 0.21, "USD"),
-    new Ancillary("Fee EF PP", 12, 12 * 0.21, "USD"),
+    new Ancillary("Fee CHG", 15, 15 * 0.21, "USD"),
+    new Ancillary("Fee Economy y PP", 15, 15 * 0.21, "USD"),
     new Ancillary("Fee PE", 20, 20 * 0.21, "USD"),
-    new Ancillary("Fee Regional ARS", 25, 25 * 0.21, "USD"),
+    new Ancillary("Fee Regional ARS", 30, 30 * 0.21, "USD"),
     new Ancillary("Fee Internacional ARS", 40, 40 * 0.21, "USD"),
-    new Ancillary("BG doméstico ARS", 17355.05, 3644.55, "ARS"),
-    new Ancillary("BG doméstico TDF ARS", 17355.05, 0, "ARS"),
-    new Ancillary("BG (BR, UY, CL)", 40, 0, "USD"),
-    new Ancillary("BG (PE, CO)", 50, 0, "USD"),
-    new Ancillary("BG Inter", 70, 0, "USD"),
-    new Ancillary("BG Europa", 100, 0, "USD"),
-
+    new Ancillary("Asientos doméstico", 13575, 1425.4, "ARS"),
+    new Ancillary("BG Centro y Norte ARS (Web)", 35000, 35000 * 0.21, "ARS"),
+    new Ancillary("BG Sur ARS (Web)", 43000, 43000 * 0.21, "ARS"),
+    new Ancillary("BG doméstico TDF ARS (Web)", 43000, 0, "ARS"),
+    new Ancillary("BG Reg (Web)", 40, 0, "USD"),
+    new Ancillary("BG PE, CO (Web)", 70, 0, "USD"),
+    new Ancillary("BG Inter (Web)", 100, 0, "USD"),
 ];
 
-function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: number }) {
-
-  const {mouseModal} = useModal()
+function AncilRow({
+    ancil,
+    usdValueArs,
+}: {
+    ancil: Ancillary;
+    usdValueArs: number;
+}) {
+    const { mouseModal } = useModal();
 
     const [usd, setUsd] = useState<number>(0);
     const [ars, setArs] = useState<number>(0);
@@ -63,7 +73,10 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
     const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
         const inputElement = e.currentTarget.previousElementSibling;
         if (!(inputElement instanceof HTMLInputElement)) return;
-        const value = Number(inputElement.value).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+        const value = Number(inputElement.value).toLocaleString("es-AR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 3,
+        });
         navigator.clipboard.writeText(value);
         mouseModal(e, "Copiado");
     };
@@ -74,13 +87,23 @@ function AncilRow({ ancil, usdValueArs }: { ancil: Ancillary; usdValueArs: numbe
                 <span>{ancil.name}</span>
             </div>
             <div>
-                <input data-field="usd" type="number" value={usd} onChange={handleValueChange} />
+                <input
+                    data-field="usd"
+                    type="number"
+                    value={usd}
+                    onChange={handleValueChange}
+                />
                 <button onClick={handleCopy}>
                     <FontAwesomeIcon icon={faCopy} />
                 </button>
             </div>
             <div>
-                <input data-field="ars" type="number" value={ars} onChange={handleValueChange} />
+                <input
+                    data-field="ars"
+                    type="number"
+                    value={ars}
+                    onChange={handleValueChange}
+                />
                 <button onClick={handleCopy}>
                     <FontAwesomeIcon icon={faCopy} />
                 </button>
@@ -133,8 +156,7 @@ export default function Calc() {
     };
 
     return (
-        <section className="section-calc">
-            <h3>Calculador</h3>
+        <ToolSection title="Calculador">
             <div className="ancils-calc-settings">
                 <div className="dollar">
                     <label htmlFor="dollar">Dólar</label>
@@ -157,9 +179,13 @@ export default function Calc() {
                     <span>ARS</span>
                 </div>
                 {ancils.map((ancil) => (
-                    <AncilRow key={ancil.name} ancil={ancil} usdValueArs={dollar} />
+                    <AncilRow
+                        key={ancil.name}
+                        ancil={ancil}
+                        usdValueArs={dollar}
+                    />
                 ))}
             </div>
-        </section>
+        </ToolSection>
     );
 }
