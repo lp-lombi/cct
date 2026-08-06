@@ -31,7 +31,7 @@ export default function DocsCorrector() {
     return (
         <ToolSection title="Corrector DOCS">
             <textarea
-                placeholder={"Pegar SSR DOCS (2.SSR DOCS AR HK1/I/AR/...)"}
+                placeholder="Insertar DOCS ( *P4D )"
                 onChange={handleInputChange}
             />
             <div className="docs-result">
