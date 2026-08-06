@@ -90,5 +90,5 @@ export function parseCombinedInput(input: string): SsrDocsEntry[] {
 }
 
 export function buildDocsCommand(entry: SsrDocsEntry): string {
-    return `4DOCS/${entry.docType}/${entry.issuingCountry}/${entry.docNumber}/ ${entry.nationality}/${entry.dob}/${entry.gender}/${entry.expiry}/${entry.lastName}/${entry.firstName}-${entry.passengerRef}`;
+    return `4DOCS/${entry.docType}/${entry.issuingCountry}/${entry.docNumber}/${entry.nationality}/${entry.dob}/${entry.gender}/${entry.expiry}/${entry.lastName}/${entry.firstName}-${entry.passengerRef}`;
 }
