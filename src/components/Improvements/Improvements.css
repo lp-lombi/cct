@@ -1,0 +1,54 @@
+.improvements-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.bookmarklet-example {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: var(--surface-color2);
+    border-radius: 4px;
+}
+
+.bookmarklet-link {
+    width: fit-content;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.bookmarklet-example > p {
+    color: var(--text-color2);
+    font-size: 0.9rem;
+}
+
+.bookmarklet-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.bookmarklet-copy-row code {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    overflow-wrap: anywhere;
+    background-color: var(--surface-color);
+    border-radius: 4px;
+}
+
+.bookmarklet-copy-row button {
+    flex-shrink: 0;
+    padding: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .bookmarklet-copy-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
