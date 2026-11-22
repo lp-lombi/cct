@@ -4,7 +4,7 @@
     gap: 0.75rem;
 }
 
-.bookmarklet-example {
+.improvements-bookmarklet-card {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -13,7 +13,7 @@
     border-radius: 4px;
 }
 
-.bookmarklet-link {
+.improvements-bookmarklet-link {
     width: fit-content;
     color: var(--primary-color);
     font-weight: bold;
@@ -21,18 +21,18 @@
     cursor: pointer;
 }
 
-.bookmarklet-example > p {
+.improvements-bookmarklet-description {
     color: var(--text-color2);
     font-size: 0.9rem;
 }
 
-.bookmarklet-copy-row {
+.improvements-bookmarklet-code-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.bookmarklet-copy-row code {
+.improvements-bookmarklet-code-row code {
     flex: 1;
     min-width: 0;
     padding: 0.5rem;
@@ -41,13 +41,13 @@
     border-radius: 4px;
 }
 
-.bookmarklet-copy-row button {
+.improvements-bookmarklet-code-row button {
     flex-shrink: 0;
     padding: 0.5rem;
 }
 
 @media (max-width: 600px) {
-    .bookmarklet-copy-row {
+    .improvements-bookmarklet-code-row {
         align-items: stretch;
         flex-direction: column;
     }

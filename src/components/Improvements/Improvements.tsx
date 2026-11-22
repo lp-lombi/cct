@@ -4,44 +4,64 @@ import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import ToolSection from "../pure/ToolSection";
 import "./Improvements.css";
 
-const TEST_BOOKMARKLET = "javascript:alert('Bookmarklet de prueba')";
-
 export default function Improvements() {
-    const [copied, setCopied] = useState(false);
+    const [copiedId, setCopiedId] = useState<string | null>(null);
 
-    const handleCopy = async () => {
-        await navigator.clipboard.writeText(TEST_BOOKMARKLET);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
+    const bookmarklets = [
+        {
+            id: "example",
+            linkLabel: "Probar bookmarklet de ejemplo",
+            description: "Al ejecutarlo, muestra un aviso para confirmar que funciona.",
+            code: "javascript:alert('Bookmarklet de prueba')",
+        },
+    ];
+
+    const handleCopy = async (id: string, code: string) => {
+        await navigator.clipboard.writeText(code);
+        setCopiedId(id);
+        window.setTimeout(() => {
+            setCopiedId((currentId) => (currentId === id ? null : currentId));
+        }, 1800);
     };
 
     // React blocks javascript: URLs passed as href props. This is a fixed,
-    // local test bookmarklet, so set its URL directly on the rendered link.
-    const setBookmarkletHref = (link: HTMLAnchorElement | null) => {
-        link?.setAttribute("href", TEST_BOOKMARKLET);
+    // local bookmarklet list, so set each URL directly on its rendered link.
+    const setBookmarkletHref = (link: HTMLAnchorElement | null, code: string) => {
+        link?.setAttribute("href", code);
     };
 
     return (
         <ToolSection title="Mejoras">
             <div className="improvements-content">
                 <p>
-                    Guardá el bookmarklet en marcadores arrastrando el enlace a
+                    Guardá este link (bookmarklet) en marcadores arrastrando el enlace a
                     la barra de marcadores. También podés crear un marcador y
                     pegar el texto de abajo en el campo URL.
                 </p>
 
-                <div className="bookmarklet-example">
-                    <a ref={setBookmarkletHref} className="bookmarklet-link">
-                        Probar bookmarklet de ejemplo
-                    </a>
-                    <p>Al ejecutarlo, muestra un aviso para confirmar que funciona.</p>
-                    <div className="bookmarklet-copy-row">
-                        <code>{TEST_BOOKMARKLET}</code>
-                        <button onClick={handleCopy} aria-label="Copiar bookmarklet">
-                            <FontAwesomeIcon icon={faCopy} /> {copied ? "Copiado" : "Copiar"}
-                        </button>
+                {bookmarklets.map((bookmarklet) => (
+                    <div className="improvements-bookmarklet-card" key={bookmarklet.id}>
+                        <a
+                            ref={(link) => setBookmarkletHref(link, bookmarklet.code)}
+                            className="improvements-bookmarklet-link"
+                        >
+                            {bookmarklet.linkLabel}
+                        </a>
+                        <p className="improvements-bookmarklet-description">
+                            {bookmarklet.description}
+                        </p>
+                        <div className="improvements-bookmarklet-code-row">
+                            <code>{bookmarklet.code}</code>
+                            <button
+                                onClick={() => handleCopy(bookmarklet.id, bookmarklet.code)}
+                                aria-label="Copiar bookmarklet"
+                            >
+                                <FontAwesomeIcon icon={faCopy} />{" "}
+                                {copiedId === bookmarklet.id ? "Copiado" : "Copiar"}
+                            </button>
+                        </div>
                     </div>
-                </div>
+                ))}
             </div>
         </ToolSection>
     );
