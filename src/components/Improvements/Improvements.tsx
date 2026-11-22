@@ -7,14 +7,14 @@ import "./Improvements.css";
 export default function Improvements() {
     const [copiedId, setCopiedId] = useState<string | null>(null);
 
-    const bookmarklets = [
-        {
-            id: "example",
+    const bookmarklets = {
+        example: {
             linkLabel: "Probar bookmarklet de ejemplo",
             description: "Al ejecutarlo, muestra un aviso para confirmar que funciona.",
             code: "javascript:alert('Bookmarklet de prueba')",
         },
-    ];
+        // Agregá nuevos bookmarklets como propiedades con una clave única.
+    };
 
     const handleCopy = async (id: string, code: string) => {
         await navigator.clipboard.writeText(code);
@@ -39,8 +39,8 @@ export default function Improvements() {
                     pegar el texto de abajo en el campo URL.
                 </p>
 
-                {bookmarklets.map((bookmarklet) => (
-                    <div className="improvements-bookmarklet-card" key={bookmarklet.id}>
+                {Object.entries(bookmarklets).map(([id, bookmarklet]) => (
+                    <div className="improvements-bookmarklet-card" key={id}>
                         <a
                             ref={(link) => setBookmarkletHref(link, bookmarklet.code)}
                             className="improvements-bookmarklet-link"
@@ -53,11 +53,11 @@ export default function Improvements() {
                         <div className="improvements-bookmarklet-code-row">
                             <code>{bookmarklet.code}</code>
                             <button
-                                onClick={() => handleCopy(bookmarklet.id, bookmarklet.code)}
+                                onClick={() => handleCopy(id, bookmarklet.code)}
                                 aria-label="Copiar bookmarklet"
                             >
                                 <FontAwesomeIcon icon={faCopy} />{" "}
-                                {copiedId === bookmarklet.id ? "Copiado" : "Copiar"}
+                                {copiedId === id ? "Copiado" : "Copiar"}
                             </button>
                         </div>
                     </div>
