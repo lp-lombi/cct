@@ -10,8 +10,8 @@ function App() {
             <div className="main-container">
                 {/* <h1>Ayudín</h1> */}
                 <ItinToText />
-                <Improvements />
                 <Calc />
+                <Improvements />
                 {/* <OpenTicket /> */}
             </div>
             <Footer />

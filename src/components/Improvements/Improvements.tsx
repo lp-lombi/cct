@@ -4,14 +4,15 @@ import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import ToolSection from "../pure/ToolSection";
 import "./Improvements.css";
 
-export default function Improvements() {
+export default function ImprovementsBookmarklets() {
     const [copiedId, setCopiedId] = useState<string | null>(null);
 
     const bookmarklets = {
         example: {
-            linkLabel: "Probar bookmarklet de ejemplo",
-            description: "Al ejecutarlo, muestra un aviso para confirmar que funciona.",
-            code: "javascript:alert('Bookmarklet de prueba')",
+            linkLabel: "Casos Scroll",
+            description:
+                "Cambia el tamaño de las pestañas de los casos y permite scrollear cuando hay muchos",
+            code: 'javascript:(function(){const s=window.top.frames[1].document,a=window.top.frames[7].document;function o(){const e=s.querySelector("ul.flex-item-container"),t=a.querySelector("ul.flex-item-container");if(!e||!t){console.log("[WM] No se pudieron encontrar las pesta\xF1as. Recargar y ejecutar el script desde Inbox");return}const n={display:"flex",flexWrap:"wrap",overflowY:"auto",scrollbarWidth:"thin"};Object.assign(e.style,n),Object.assign(t.style,n),e.parentElement.style.width="100%",t.parentElement.style.width="100%"}typeof o=="function"&&o()})();',
         },
         // Agregá nuevos bookmarklets como propiedades con una clave única.
     };
@@ -24,14 +25,17 @@ export default function Improvements() {
         }, 1800);
     };
 
-    // React blocks javascript: URLs passed as href props. This is a fixed,
-    // local bookmarklet list, so set each URL directly on its rendered link.
-    const setBookmarkletHref = (link: HTMLAnchorElement | null, code: string) => {
+    // React bloquea los href javascript: declarados como props; por eso se
+    // asigna directamente el código fijo de cada bookmarklet.
+    const setBookmarkletHref = (
+        link: HTMLAnchorElement | null,
+        code: string,
+    ) => {
         link?.setAttribute("href", code);
     };
 
     return (
-        <ToolSection title="Mejoras">
+        <ToolSection title="Mejoras" defaultExpanded={false}>
             <div className="improvements-content">
                 <p>
                     Guardá este link (bookmarklet) en marcadores arrastrando el
@@ -42,7 +46,9 @@ export default function Improvements() {
                 {Object.entries(bookmarklets).map(([id, bookmarklet]) => (
                     <div className="improvements-bookmarklet-card" key={id}>
                         <a
-                            ref={(link) => setBookmarkletHref(link, bookmarklet.code)}
+                            ref={(link) =>
+                                setBookmarkletHref(link, bookmarklet.code)
+                            }
                             className="improvements-bookmarklet-link"
                         >
                             {bookmarklet.linkLabel}
