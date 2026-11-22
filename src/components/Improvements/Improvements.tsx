@@ -34,9 +34,9 @@ export default function Improvements() {
         <ToolSection title="Mejoras">
             <div className="improvements-content">
                 <p>
-                    Guardá este link (bookmarklet) en marcadores arrastrando el enlace a
-                    la barra de marcadores. También podés crear un marcador y
-                    pegar el texto de abajo en el campo URL.
+                    Guardá este link (bookmarklet) en marcadores arrastrando el
+                    enlace a la barra de marcadores. También podés crear un
+                    marcador y pegar el texto de abajo en el campo URL.
                 </p>
 
                 {Object.entries(bookmarklets).map(([id, bookmarklet]) => (
