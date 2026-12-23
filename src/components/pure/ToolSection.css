@@ -1,4 +1,40 @@
 .tool-section h3 {
-  cursor: pointer;
+  margin: 0;
+}
+
+.tool-section-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  color: inherit;
+  background-color: transparent;
+  font: inherit;
+  text-align: left;
   user-select: none;
+  transition: background-color 150ms ease;
+}
+
+.tool-section-toggle:hover {
+  background-color: transparent;
+}
+
+.tool-section-toggle:active {
+  background-color: transparent;
+  outline: none;
+}
+
+.tool-section-toggle:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.tool-section-toggle-icon {
+  flex-shrink: 0;
+  color: var(--text-color2);
+  font-size: 0.8em;
 }

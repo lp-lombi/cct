@@ -6,6 +6,7 @@ import { Airports } from "../../utils/airports";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCopy } from "@fortawesome/free-solid-svg-icons";
 import { useModal } from "../../modal/ModalProvider";
+import "../pure/ChoiceButtonGroup.css";
 import ToolSection from "../pure/ToolSection";
 
 type Language = "es" | "en" | "pt";
@@ -138,28 +139,39 @@ export default function ItinToText() {
             </div>
             <div className="parse-options">
                 <button
-                    className="copy-all-btn"
+                    type="button"
+                    className="copy-all-btn choice-button"
                     disabled={segments.length === 0}
                     onClick={handleCopyAll}
                 >
                     <FontAwesomeIcon icon={faCopy} /> Copiar
                 </button>
                 <div className="parse-options-separator" />
-                <div className="language-selector">
+                <div
+                    className="language-selector choice-button-group"
+                    role="group"
+                    aria-label="Idioma del itinerario"
+                >
                     <button
+                        type="button"
                         className={language === "es" ? "selected" : ""}
+                        aria-pressed={language === "es"}
                         onClick={() => setLanguage("es")}
                     >
                         Español
                     </button>
                     <button
+                        type="button"
                         className={language === "en" ? "selected" : ""}
+                        aria-pressed={language === "en"}
                         onClick={() => setLanguage("en")}
                     >
                         Inglés
                     </button>
                     <button
+                        type="button"
                         className={language === "pt" ? "selected" : ""}
+                        aria-pressed={language === "pt"}
                         onClick={() => setLanguage("pt")}
                     >
                         Portugués

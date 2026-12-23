@@ -1,0 +1,18 @@
+.choice-button-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.choice-button-group>button,
+.choice-button {
+    min-height: 2.5rem;
+    border: 1px solid var(--surface-color3);
+}
+
+.choice-button-group>button {
+    flex: 1;
+}
+
+.choice-button {
+    padding: 0.5rem 0.75rem;
+}

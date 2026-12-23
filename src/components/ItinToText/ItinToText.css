@@ -30,11 +30,6 @@
   align-items: center;
 }
 
-.parse-options button {
-  padding: .5rem;
-  border: 1px solid var(--surface-color3);
-}
-
 .parse-options-separator {
   width: 1px;
   align-self: stretch;
@@ -43,8 +38,9 @@
 }
 
 .language-selector {
-  display: flex;
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
   align-items: center;
-  gap: 0.5rem;
   margin-left: auto;
 }
