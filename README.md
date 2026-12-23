@@ -34,7 +34,7 @@ A React + TypeScript web application for travel agents and airline customer serv
 ```
 
 ## Development
-- **Dev server:** `npm run dev` (runs on port 5000, host 0.0.0.0)
+- **Dev server:** `npm run dev` (Vite uses its local development defaults)
 - **Build:** `npm run build` (TypeScript check + Vite build + creates Windows .bat launcher)
 - **Output:** Single bundled HTML file in `dist/` (uses vite-plugin-singlefile)
 
